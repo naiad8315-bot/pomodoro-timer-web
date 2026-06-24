@@ -53,5 +53,20 @@ function resetTimer() {
   renderTime();
 }
 
+// 현재 시각을 HH:MM:SS 형식으로 표시
+const currentTime = document.getElementById("currentTime");
+
+function renderCurrentTime() {
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const ss = String(now.getSeconds()).padStart(2, "0");
+  currentTime.textContent = `${hh}:${mm}:${ss}`;
+}
+
+// 매초 현재 시각 갱신
+renderCurrentTime();
+setInterval(renderCurrentTime, 1000);
+
 // 초기 화면 표시
 renderTime();
